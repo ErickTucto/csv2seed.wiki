@@ -1,0 +1,132 @@
+########
+CSV2SEED
+########
+
+Introducción
+************
+
+csv2seed es un generador de seeders de Laravel apartir de un archivo csv.
+
+|Terminal|
+
+Manual
+******
+
+Uso Básico
+----------
+
+csv2seed solo necesita como primer argumento la ruta del archivo ``.csv``
+
+.. code:: bash
+
+    ~ 🔥 csv2seed /home/erick/users.csv
+
+Esto creará un archivo txt con el mismo nombre en este caso seria **users.txt** en el mismo directorio del archivo csv.
+
+.. code::
+
+    Users::create([
+        "name" => "Erick",
+        "email" => "erick.tucto@outlook.com",
+        "github" => "@ErickTucto
+    ]);
+    Users::create([
+        "name" => "Taylor",
+        "email" => "taylor@larave.com",
+        "github" => "@taylorotwell
+    ]);
+
+Comandos
+--------
+
+1. --model, -m
+
+Por defecto se capitaliza el nombre del archivo csv para el modelo `[1]`_, con la opción --model puedes espeficar el nombre del modelo
+
+.. code:: bash
+
+    ~ 🔥 csv2seed --model Person /home/erick/users.csv
+
+Resultado::
+
+    Person::create([
+        "name" => "Erick",
+        "email" => "erick.tucto@outlook.com",
+        "github" => "@ErickTucto"
+    ]);
+    Person::create([
+        "name" => "Taylor",
+        "email" => "taylor@larave.com",
+        "github" => "@taylorotwell"
+    ]);
+
+Atención: La opción --model es sencible a minúsculas y mayúsculas
+
+2. --hasnt-header, -H
+
+Esta es un bandera, csv2seed siempre toma la primera fila del archivo csv para los nombres de los archivos. En caso no tenga el nombre del los atributos en la primera fila, use esta opción --hasnt-header, luego debe de especificar el nombre de los atributos con --attribute. Comparar estos archivos `[2]`_
+
+.. code:: bash
+
+    ~ 🔥 csv2seed --hasnt-header --attributes first_name,email,username Person /home/erick/users.csv
+
+3. --attribute, -a
+
+Si ser explicito y cambiar el nombre de los atributos puede usar esta opcion separando los nombres de los atributos por ,
+
+.. code:: bash
+
+    ~ 🔥 csv2seed --attributes first_name,email,username /home/erick/users.csv
+
+Resultado::
+
+    Person::create([
+        "first_name" => "Erick",
+        "email" => "erick.tucto@outlook.com",
+        "username" => "@ErickTucto"
+    ]);
+    Person::create([
+        "first_name" => "Taylor",
+        "email" => "taylor@larave.com",
+        "username" => "@taylorotwell"
+    ]);
+
+Se está trabajando en los feature para saltear atributos `[3]`_ y eliminarlos en la salida `[4]`_
+
+4. --delimiter, -d
+
+Con esta opción puede especificar la delimitador de columnas, csv2seed por defecto usa **;** como delimitador. Comparar estos archivos `[2]`_
+
+.. code:: bash
+
+    ~ 🔥 csv2seed --delimiter , /home/erick/users.csv
+
+Actualmente csv2seed no puede capturar la tabulación como delimitador `[5]`_
+
+5. Indentación
+
+Puede especificar el indentado por espacios con --spaces.
+
+.. code:: bash
+
+    ~ 🔥 csv2seed --spaces 2 /home/erick/users.csv
+
+O usar una tabulación
+
+.. code:: bash
+
+    ~ 🔥 csv2seed --tabulation , /home/erick/users.csv
+
+Si no quiere tener ninguna indentación puede especificarlo asi
+
+.. code:: bash
+
+    ~ 🔥 csv2seed --spaces 0 , /home/erick/users.csv
+
+.. |Terminal| image:: https://raw.githubusercontent.com/ErickTucto/csv2seed/master/docs/terminal.png
+    :width: 600px
+.. _[1]: https://github.com/ErickTucto/csv2seed/blob/bc22d4000571908989e6069caae5aad553d7adfb/csv2seed/converter.py#L20
+.. _[2]: https://github.com/ErickTucto/csv2seed/blob/bc22d4000571908989e6069caae5aad553d7adfb/csv2seed/converter.py#L20
+.. _[3]: https://github.com/ErickTucto/csv2seed/blob/bc22d4000571908989e6069caae5aad553d7adfb/csv2seed/converter.py#L20
+.. _[4]: https://github.com/ErickTucto/csv2seed/blob/bc22d4000571908989e6069caae5aad553d7adfb/csv2seed/converter.py#L20
+.. _[5]: https://github.com/ErickTucto/csv2seed/blob/bc22d4000571908989e6069caae5aad553d7adfb/csv2seed/converter.py#L20
